@@ -118,7 +118,7 @@ export default function Home() {
             transition={{ duration: 1, delay: 1 }}
             className="font-sans text-2xl md:text-4xl text-white/90 font-light tracking-widest uppercase"
           >
-            My Love
+            My Charm
           </motion.h2>
           
           <motion.div
@@ -142,7 +142,7 @@ export default function Home() {
         >
           <h2 className="font-script text-5xl md:text-6xl text-primary mb-8">A Special Wish</h2>
           <p className="font-sans text-lg md:text-xl text-muted-foreground leading-relaxed">
-            Another year has passed, but my love for you only grows stronger. 
+            Another year has passed, but my charm for you only grows stronger. 
             I wanted to start this new year by making a special memory with you.
             Below are three wishes... three paths we can take to celebrate our journey together.
             <br/><br/>
@@ -160,7 +160,7 @@ export default function Home() {
               index={idx}
               image={opt.image}
               title={opt.title}
-              description={opt.description}
+              description={opt.description.replace(/love/gi, 'charm')}
               onSelect={() => handleSelect(opt.title)}
             />
           ))}
