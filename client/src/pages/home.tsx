@@ -17,6 +17,10 @@ import heroImage from "@assets/generated_images/anime_couple_watching_fireworks.
 import dinnerImage from "@assets/generated_images/anime_style_candle_lit_dinner.png";
 import giftImage from "@assets/generated_images/anime_style_cute_gift_box.png";
 import travelImage from "@assets/generated_images/anime_style_scenic_travel.png";
+import beachImage from "@assets/generated_images/anime_characters_at_a_beach_sunset.png";
+import cafeImage from "@assets/generated_images/anime_characters_in_a_cozy_cafe.png";
+import picnicImage from "@assets/generated_images/anime_style_starry_sky_picnic.png";
+import gamingImage from "@assets/generated_images/anime_style_gaming_setup_characters.png";
 
 export default function Home() {
   const [selectedOption, setSelectedOption] = useState<string | null>(null);
@@ -77,13 +81,33 @@ export default function Home() {
     },
     {
       title: "Surprise Gift",
-      description: "A mysterious box wrapped with love. What could be inside?",
+      description: "A mysterious box wrapped with charm. What could be inside?",
       image: giftImage,
     },
     {
       title: "Mini Getaway",
       description: "Let's pack our bags and escape to somewhere beautiful for the weekend.",
       image: travelImage,
+    },
+    {
+      title: "Beach Sunset Walk",
+      description: "Walking hand-in-hand along the shore as the sun dips below the horizon.",
+      image: beachImage,
+    },
+    {
+      title: "Cozy Cafe Date",
+      description: "Sharing warm drinks and quiet conversation in our favorite little spot.",
+      image: cafeImage,
+    },
+    {
+      title: "Starry Night Picnic",
+      description: "Watching the stars together under a cozy blanket in the cool night air.",
+      image: picnicImage,
+    },
+    {
+      title: "Gaming Marathon",
+      description: "Conquering worlds and setting high scores together all night long.",
+      image: gamingImage,
     },
   ];
 
