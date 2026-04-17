@@ -48,21 +48,23 @@ export default function Home() {
     setIsDialogOpen(false);
     setHasNotified(true);
 
-    // Send email via Formspree
-    try {
-      await fetch("https://formspree.io/f/mvzdarjl", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          message: `Your girlfriend selected: ${selectedOption}`,
-          option: selectedOption,
-          _subject: "New Year's Date Selection!",
-        }),
-      });
-    } catch (error) {
-      console.error("Error sending notification", error);
+    // Send email via Formspree if it's not the "Just Friends" option
+    if (selectedOption !== "Just Friends") {
+      try {
+        await fetch("https://formspree.io/f/mvzdarjl", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            message: `Your girlfriend selected: ${selectedOption}`,
+            option: selectedOption,
+            _subject: "New Year's Date Selection!",
+          }),
+        });
+      } catch (error) {
+        console.error("Error sending notification", error);
+      }
     }
 
     // Confetti Explosion
@@ -93,11 +95,13 @@ export default function Home() {
       });
     }, 250);
 
-    toast({
-      title: "Message Sent! ❤️",
-      description: `He has been notified that you chose ${selectedOption}!`,
-      duration: 5000,
-    });
+    if (selectedOption !== "Just Friends") {
+      toast({
+        title: "Message Sent! ❤️",
+        description: `He has been notified that you chose ${selectedOption}!`,
+        duration: 5000,
+      });
+    }
   };
 
   const options = [
@@ -141,12 +145,6 @@ export default function Home() {
       description:
         "Conquering worlds and setting high scores together all night long.",
       image: gamingImage,
-    },
-    {
-      title: "Just Friends",
-      description:
-        "No pressure, I won't force anything. It's okay to just be friends. I'll always be there for you, still hoping for that last moment.",
-      image: friendsImage,
     },
   ];
 
@@ -226,7 +224,7 @@ export default function Home() {
       </section>
 
       {/* Options Grid */}
-      <section className="py-12 px-4 container mx-auto pb-32">
+      <section className="py-12 px-4 container mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {options.map((opt, idx) => (
             <AnimeCard
@@ -238,6 +236,19 @@ export default function Home() {
               onSelect={() => handleSelect(opt.title)}
             />
           ))}
+        </div>
+      </section>
+
+      {/* Just Friends Option */}
+      <section className="px-4 container mx-auto pb-32">
+        <div className="max-w-md mx-auto">
+          <AnimeCard
+            index={options.length}
+            image={friendsImage}
+            title="Just Friends"
+            description="No pressure, I won't force anything. It's okay to just be friends. I'll always be there for you, still hoping for that last moment."
+            onSelect={() => handleSelect("Just Friends")}
+          />
         </div>
       </section>
 
@@ -285,12 +296,25 @@ export default function Home() {
             transition={{ type: "spring", stiffness: 260, damping: 20 }}
             className="bg-white p-8 rounded-3xl shadow-2xl text-center max-w-md mx-4 pointer-events-auto"
           >
-            <h3 className="font-script text-5xl text-primary mb-4">
-              It's a Date!
-            </h3>
-            <p className="text-gray-600 mb-6">
-              I've received your choice. Can't wait to make this happen!
-            </p>
+            {selectedOption === "Just Friends" ? (
+              <>
+                <h3 className="font-script text-5xl text-primary mb-4">
+                  I Understand
+                </h3>
+                <p className="text-gray-600 mb-6">
+                  Thank you for your honesty. I'll always value our friendship.
+                </p>
+              </>
+            ) : (
+              <>
+                <h3 className="font-script text-5xl text-primary mb-4">
+                  It's a Date!
+                </h3>
+                <p className="text-gray-600 mb-6">
+                  I've received your choice. Can't wait to make this happen!
+                </p>
+              </>
+            )}
             <Button onClick={() => setHasNotified(false)} variant="outline">
               Close
             </Button>
