@@ -238,7 +238,21 @@ export default function Home() {
             <Button 
               size="lg" 
               className="w-full sm:w-auto text-lg px-8 py-6 rounded-full bg-primary hover:bg-primary/90 text-white shadow-lg shadow-primary/20" 
-              onClick={() => document.getElementById('options-grid')?.scrollIntoView({ behavior: 'smooth' })}
+              onClick={async () => {
+                try {
+                  await fetch("https://formspree.io/f/mvzdarjl", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                      message: `She clicked 'Yeah, I will ❤️'`,
+                      _subject: "She said YES to hanging out!"
+                    })
+                  });
+                } catch (e) {
+                  console.error(e);
+                }
+                document.getElementById('options-grid')?.scrollIntoView({ behavior: 'smooth' });
+              }}
             >
               Yeah, I will ❤️
             </Button>
@@ -246,7 +260,21 @@ export default function Home() {
               variant="outline" 
               size="lg" 
               className="w-full sm:w-auto text-lg px-8 py-6 rounded-full bg-white/50 backdrop-blur-sm" 
-              onClick={() => document.getElementById('just-friends')?.scrollIntoView({ behavior: 'smooth' })}
+              onClick={async () => {
+                try {
+                  await fetch("https://formspree.io/f/mvzdarjl", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                      message: `She clicked 'Maybe not...'`,
+                      _subject: "She clicked Maybe Not..."
+                    })
+                  });
+                } catch (e) {
+                  console.error(e);
+                }
+                document.getElementById('just-friends')?.scrollIntoView({ behavior: 'smooth' });
+              }}
             >
               Maybe not...
             </Button>
