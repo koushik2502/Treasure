@@ -21,6 +21,7 @@ import beachImage from "@assets/generated_images/anime_characters_at_a_beach_sun
 import cafeImage from "@assets/generated_images/anime_characters_in_a_cozy_cafe.png";
 import picnicImage from "@assets/generated_images/anime_style_starry_sky_picnic.png";
 import gamingImage from "@assets/generated_images/anime_style_gaming_setup_characters.png";
+import movieImage from "@assets/generated_images/anime_movie_date.png";
 import friendsImage from "@assets/generated_images/anime_friends_bench.png";
 
 export default function Home() {
@@ -145,6 +146,12 @@ export default function Home() {
       description:
         "Conquering worlds and setting high scores together all night long.",
       image: gamingImage,
+    },
+    {
+      title: "Romantic Movie Night",
+      description:
+        "Cuddled up on the couch watching our favorite films until we fall asleep.",
+      image: movieImage,
     },
   ];
 

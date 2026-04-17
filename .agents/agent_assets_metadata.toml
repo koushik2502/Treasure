@@ -6,3 +6,9 @@ id = "kmL8msNfGtnoxzyOPLpeg"
 uri = "file://client/src/assets/generated_images/anime_friends_bench.png"
 type = "image"
 title = "anime friends sitting on bench"
+
+[[generated]]
+id = "lXOcRNBSEC9dT50sDT2jx"
+uri = "file://client/src/assets/generated_images/anime_movie_date.png"
+type = "image"
+title = "anime couple watching romantic movie"
