@@ -219,7 +219,7 @@ export default function Home() {
             <br />
             <br />
             <span className="font-bold text-foreground">
-              Choose the one that speaks to your heart.
+              If you want to spend one day with me, choose among them.
             </span>
           </p>
         </motion.div>
