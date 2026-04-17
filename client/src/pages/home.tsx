@@ -228,7 +228,7 @@ export default function Home() {
             <br />
             <br />
             <span className="font-bold text-primary block text-2xl md:text-3xl my-6 px-4 py-6 bg-primary/10 rounded-2xl">
-              "I can wait for you, you go always I will be there for you."
+              "I can wait for you, you go away I will be there for you."
             </span>
             <span className="font-bold text-foreground block mt-8 text-2xl">
               Will you or won't you?
