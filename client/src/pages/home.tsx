@@ -224,14 +224,14 @@ export default function Home() {
             A Special Wish
           </h2>
           <p className="font-sans text-lg md:text-xl text-muted-foreground leading-relaxed">
-            Another year has passed, but my charm for you only grows stronger. I
-            wanted to start this new year by making a special memory with you.
-            Below are a few paths we can take to celebrate our journey
-            together.
+            I know one day you will see this message. Don't expect something from you, I thought my affection was the most special among all, which doesn't care about so-called show-off charm. I felt you already accepted me in my imaginary. Just say one thing to me:
             <br />
             <br />
-            <span className="font-bold text-foreground">
-              If you want to spend one day with me, choose among them.
+            <span className="font-bold text-primary block text-2xl md:text-3xl my-6 px-4 py-6 bg-primary/10 rounded-2xl">
+              "I can wait for you, you go always I will be there for you."
+            </span>
+            <span className="font-bold text-foreground block mt-8">
+              Will you or won't you? The options are below.
             </span>
           </p>
         </motion.div>
