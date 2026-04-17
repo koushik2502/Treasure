@@ -230,15 +230,32 @@ export default function Home() {
             <span className="font-bold text-primary block text-2xl md:text-3xl my-6 px-4 py-6 bg-primary/10 rounded-2xl">
               "I can wait for you, you go away I will be there for you."
             </span>
-            <span className="font-bold text-foreground block mt-8 text-2xl">
+            <span className="font-bold text-foreground block mt-8 text-2xl mb-8">
               Will you or won't you?
             </span>
           </p>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-8">
+            <Button 
+              size="lg" 
+              className="w-full sm:w-auto text-lg px-8 py-6 rounded-full bg-primary hover:bg-primary/90 text-white shadow-lg shadow-primary/20" 
+              onClick={() => document.getElementById('options-grid')?.scrollIntoView({ behavior: 'smooth' })}
+            >
+              Yeah, I will ❤️
+            </Button>
+            <Button 
+              variant="outline" 
+              size="lg" 
+              className="w-full sm:w-auto text-lg px-8 py-6 rounded-full bg-white/50 backdrop-blur-sm" 
+              onClick={() => document.getElementById('just-friends')?.scrollIntoView({ behavior: 'smooth' })}
+            >
+              Maybe not...
+            </Button>
+          </div>
         </motion.div>
       </section>
 
       {/* Options Grid */}
-      <section className="py-12 px-4 container mx-auto">
+      <section id="options-grid" className="py-12 px-4 container mx-auto mt-8">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {options.map((opt, idx) => (
             <AnimeCard
@@ -254,7 +271,7 @@ export default function Home() {
       </section>
 
       {/* Just Friends Option */}
-      <section className="px-4 container mx-auto pb-32">
+      <section id="just-friends" className="px-4 container mx-auto pb-32">
         <div className="max-w-md mx-auto">
           <AnimeCard
             index={options.length}
