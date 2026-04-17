@@ -224,14 +224,14 @@ export default function Home() {
             A Special Wish
           </h2>
           <p className="font-sans text-lg md:text-xl text-muted-foreground leading-relaxed">
-            I know one day you will see this message. Don't expect something from you, I thought my affection was the most special among all, which doesn't care about so-called show-off charm. I felt you already accepted me in my imaginary. Just say one thing to me:
+            I know one day you will see this message. I don't expect anything from you. I thought my affection was the most special among all, which doesn't care about so-called show-off charm. I felt you already accepted me in my imaginary. I only want one thing: emotional support from you. I know this is not a series or a movie, but it is hard to say that I am there for you. Just say one thing to me:
             <br />
             <br />
             <span className="font-bold text-primary block text-2xl md:text-3xl my-6 px-4 py-6 bg-primary/10 rounded-2xl">
               "I can wait for you, you go always I will be there for you."
             </span>
-            <span className="font-bold text-foreground block mt-8">
-              Will you or won't you? The options are below.
+            <span className="font-bold text-foreground block mt-8 text-2xl">
+              Will you or won't you?
             </span>
           </p>
         </motion.div>
