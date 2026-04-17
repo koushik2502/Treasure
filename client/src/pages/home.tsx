@@ -43,9 +43,26 @@ export default function Home() {
     setIsDialogOpen(true);
   };
 
-  const confirmSelection = () => {
+  const confirmSelection = async () => {
     setIsDialogOpen(false);
     setHasNotified(true);
+    
+    // Send email via Formspree
+    try {
+      await fetch("https://formspree.io/f/YOUR_FORMSPREE_ID", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          message: `Your girlfriend selected: ${selectedOption}`,
+          option: selectedOption,
+          _subject: "New Year's Date Selection!"
+        })
+      });
+    } catch (error) {
+      console.error("Error sending notification", error);
+    }
     
     // Confetti Explosion
     const duration = 3 * 1000;
