@@ -176,7 +176,7 @@ export default function Home() {
             transition={{ duration: 1, delay: 0.5 }}
             className="font-script text-6xl md:text-8xl lg:text-9xl text-white drop-shadow-[0_0_15px_rgba(255,255,255,0.5)] mb-4"
           >
-            Please Wait For Me
+            I'll Be Waiting
           </motion.h1>
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
