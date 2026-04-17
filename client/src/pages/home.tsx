@@ -46,32 +46,33 @@ export default function Home() {
   const confirmSelection = async () => {
     setIsDialogOpen(false);
     setHasNotified(true);
-    
+
     // Send email via Formspree
     try {
-      await fetch("https://formspree.io/f/YOUR_FORMSPREE_ID", {
+      await fetch("https://formspree.io/f/mvzdarjl", {
         method: "POST",
         headers: {
-          "Content-Type": "application/json"
+          "Content-Type": "application/json",
         },
         body: JSON.stringify({
           message: `Your girlfriend selected: ${selectedOption}`,
           option: selectedOption,
-          _subject: "New Year's Date Selection!"
-        })
+          _subject: "New Year's Date Selection!",
+        }),
       });
     } catch (error) {
       console.error("Error sending notification", error);
     }
-    
+
     // Confetti Explosion
     const duration = 3 * 1000;
     const animationEnd = Date.now() + duration;
     const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
 
-    const randomInRange = (min: number, max: number) => Math.random() * (max - min) + min;
+    const randomInRange = (min: number, max: number) =>
+      Math.random() * (max - min) + min;
 
-    const interval: any = setInterval(function() {
+    const interval: any = setInterval(function () {
       const timeLeft = animationEnd - Date.now();
 
       if (timeLeft <= 0) {
@@ -79,8 +80,16 @@ export default function Home() {
       }
 
       const particleCount = 50 * (timeLeft / duration);
-      confetti({ ...defaults, particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } });
-      confetti({ ...defaults, particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } });
+      confetti({
+        ...defaults,
+        particleCount,
+        origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 },
+      });
+      confetti({
+        ...defaults,
+        particleCount,
+        origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 },
+      });
     }, 250);
 
     toast({
@@ -93,7 +102,8 @@ export default function Home() {
   const options = [
     {
       title: "Romantic Dinner",
-      description: "A candle-lit evening with just the two of us, good food, and better company.",
+      description:
+        "A candle-lit evening with just the two of us, good food, and better company.",
       image: dinnerImage,
     },
     {
@@ -103,27 +113,32 @@ export default function Home() {
     },
     {
       title: "Mini Getaway",
-      description: "Let's pack our bags and escape to somewhere beautiful for the weekend.",
+      description:
+        "Let's pack our bags and escape to somewhere beautiful for the weekend.",
       image: travelImage,
     },
     {
       title: "Beach Sunset Walk",
-      description: "Walking hand-in-hand along the shore as the sun dips below the horizon.",
+      description:
+        "Walking hand-in-hand along the shore as the sun dips below the horizon.",
       image: beachImage,
     },
     {
       title: "Cozy Cafe Date",
-      description: "Sharing warm drinks and quiet conversation in our favorite little spot.",
+      description:
+        "Sharing warm drinks and quiet conversation in our favorite little spot.",
       image: cafeImage,
     },
     {
       title: "Starry Night Picnic",
-      description: "Watching the stars together under a cozy blanket in the cool night air.",
+      description:
+        "Watching the stars together under a cozy blanket in the cool night air.",
       image: picnicImage,
     },
     {
       title: "Gaming Marathon",
-      description: "Conquering worlds and setting high scores together all night long.",
+      description:
+        "Conquering worlds and setting high scores together all night long.",
       image: gamingImage,
     },
   ];
@@ -131,29 +146,32 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-background overflow-x-hidden selection:bg-primary selection:text-white">
       {/* Hero Section */}
-      <div ref={targetRef} className="relative h-screen flex items-center justify-center overflow-hidden">
-        <motion.div 
+      <div
+        ref={targetRef}
+        className="relative h-screen flex items-center justify-center overflow-hidden"
+      >
+        <motion.div
           style={{ opacity, scale, y }}
           className="absolute inset-0 z-0"
         >
           <div className="absolute inset-0 bg-black/30 z-10" />
-          <img 
-            src={heroImage} 
-            alt="New Year Hero" 
+          <img
+            src={heroImage}
+            alt="New Year Hero"
             className="w-full h-full object-cover"
           />
         </motion.div>
 
         <div className="relative z-20 text-center px-4">
-          <motion.h1 
+          <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 0.5 }}
             className="font-script text-6xl md:text-8xl lg:text-9xl text-white drop-shadow-[0_0_15px_rgba(255,255,255,0.5)] mb-4"
           >
-            Happy New Year
+            Please Wait For Me
           </motion.h1>
-          <motion.h2 
+          <motion.h2
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 1 }}
@@ -161,14 +179,16 @@ export default function Home() {
           >
             My Charm
           </motion.h2>
-          
+
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 2, duration: 1 }}
             className="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce"
           >
-            <span className="text-white text-sm tracking-widest">SCROLL DOWN</span>
+            <span className="text-white text-sm tracking-widest">
+              SCROLL DOWN
+            </span>
           </motion.div>
         </div>
       </div>
@@ -181,13 +201,19 @@ export default function Home() {
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
         >
-          <h2 className="font-script text-5xl md:text-6xl text-primary mb-8">A Special Wish</h2>
+          <h2 className="font-script text-5xl md:text-6xl text-primary mb-8">
+            A Special Wish
+          </h2>
           <p className="font-sans text-lg md:text-xl text-muted-foreground leading-relaxed">
-            Another year has passed, but my charm for you only grows stronger. 
-            I wanted to start this new year by making a special memory with you.
-            Below are three wishes... three paths we can take to celebrate our journey together.
-            <br/><br/>
-            <span className="font-bold text-foreground">Choose the one that speaks to your heart.</span>
+            Another year has passed, but my charm for you only grows stronger. I
+            wanted to start this new year by making a special memory with you.
+            Below are three wishes... three paths we can take to celebrate our
+            journey together.
+            <br />
+            <br />
+            <span className="font-bold text-foreground">
+              Choose the one that speaks to your heart.
+            </span>
           </p>
         </motion.div>
       </section>
@@ -196,12 +222,12 @@ export default function Home() {
       <section className="py-12 px-4 container mx-auto pb-32">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {options.map((opt, idx) => (
-            <AnimeCard 
+            <AnimeCard
               key={idx}
               index={idx}
               image={opt.image}
               title={opt.title}
-              description={opt.description.replace(/love/gi, 'charm')}
+              description={opt.description.replace(/love/gi, "charm")}
               onSelect={() => handleSelect(opt.title)}
             />
           ))}
@@ -212,38 +238,57 @@ export default function Home() {
       <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
         <DialogContent className="sm:max-w-md bg-white/95 backdrop-blur-xl border-none">
           <DialogHeader>
-            <DialogTitle className="font-script text-4xl text-center text-primary">Are you sure?</DialogTitle>
+            <DialogTitle className="font-script text-4xl text-center text-primary">
+              Are you sure?
+            </DialogTitle>
             <DialogDescription className="text-center text-lg pt-4">
-              You're choosing <span className="font-bold text-foreground">"{selectedOption}"</span>.
-              <br/>
+              You're choosing{" "}
+              <span className="font-bold text-foreground">
+                "{selectedOption}"
+              </span>
+              .
+              <br />
               Once you confirm, I'll know exactly what you want! ❤️
             </DialogDescription>
           </DialogHeader>
           <div className="flex justify-center gap-4 mt-6">
-            <Button variant="outline" onClick={() => setIsDialogOpen(false)}>Maybe not...</Button>
-            <Button className="bg-primary hover:bg-primary/90 text-white" onClick={confirmSelection}>Yes, I want this!</Button>
+            <Button variant="outline" onClick={() => setIsDialogOpen(false)}>
+              Maybe not...
+            </Button>
+            <Button
+              className="bg-primary hover:bg-primary/90 text-white"
+              onClick={confirmSelection}
+            >
+              Yes, I want this!
+            </Button>
           </div>
         </DialogContent>
       </Dialog>
-      
+
       {/* Success Overlay */}
       {hasNotified && (
-         <motion.div 
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            className="fixed inset-0 z-50 pointer-events-none flex items-center justify-center bg-black/20 backdrop-blur-[2px]"
-         >
-            <motion.div 
-              initial={{ scale: 0 }}
-              animate={{ scale: 1 }}
-              transition={{ type: "spring", stiffness: 260, damping: 20 }}
-              className="bg-white p-8 rounded-3xl shadow-2xl text-center max-w-md mx-4 pointer-events-auto"
-            >
-              <h3 className="font-script text-5xl text-primary mb-4">It's a Date!</h3>
-              <p className="text-gray-600 mb-6">I've received your choice. Can't wait to make this happen!</p>
-              <Button onClick={() => setHasNotified(false)} variant="outline">Close</Button>
-            </motion.div>
-         </motion.div>
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          className="fixed inset-0 z-50 pointer-events-none flex items-center justify-center bg-black/20 backdrop-blur-[2px]"
+        >
+          <motion.div
+            initial={{ scale: 0 }}
+            animate={{ scale: 1 }}
+            transition={{ type: "spring", stiffness: 260, damping: 20 }}
+            className="bg-white p-8 rounded-3xl shadow-2xl text-center max-w-md mx-4 pointer-events-auto"
+          >
+            <h3 className="font-script text-5xl text-primary mb-4">
+              It's a Date!
+            </h3>
+            <p className="text-gray-600 mb-6">
+              I've received your choice. Can't wait to make this happen!
+            </p>
+            <Button onClick={() => setHasNotified(false)} variant="outline">
+              Close
+            </Button>
+          </motion.div>
+        </motion.div>
       )}
     </div>
   );
