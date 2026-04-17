@@ -96,14 +96,6 @@ export default function Home() {
         origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 },
       });
     }, 250);
-
-    if (selectedOption !== "Just Friends") {
-      toast({
-        title: "Message Sent! ❤️",
-        description: `He has been notified that you chose ${selectedOption}!`,
-        duration: 5000,
-      });
-    }
   };
 
   const options = [
@@ -230,9 +222,6 @@ export default function Home() {
             <span className="font-bold text-primary block text-2xl md:text-3xl my-6 px-4 py-6 bg-primary/10 rounded-2xl">
               "I can wait for you, you go away I will be there for you."
             </span>
-            <span className="font-bold text-foreground block mt-8 text-xl">
-              If you want to spend one day with me, choose among them.
-            </span>
             <span className="font-bold text-foreground block mt-4 text-2xl mb-8">
               Will you or won't you?
             </span>
@@ -299,6 +288,11 @@ export default function Home() {
             />
           ))}
         </div>
+        <div className="text-center mt-12 mb-8">
+          <span className="font-bold text-foreground text-2xl md:text-3xl">
+            If you want to spend one day with me, choose among them.
+          </span>
+        </div>
       </section>
 
       {/* Just Friends Option */}
@@ -344,45 +338,6 @@ export default function Home() {
           </div>
         </DialogContent>
       </Dialog>
-
-      {/* Success Overlay */}
-      {hasNotified && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          className="fixed inset-0 z-50 pointer-events-none flex items-center justify-center bg-black/20 backdrop-blur-[2px]"
-        >
-          <motion.div
-            initial={{ scale: 0 }}
-            animate={{ scale: 1 }}
-            transition={{ type: "spring", stiffness: 260, damping: 20 }}
-            className="bg-white p-8 rounded-3xl shadow-2xl text-center max-w-md mx-4 pointer-events-auto"
-          >
-            {selectedOption === "Just Friends" ? (
-              <>
-                <h3 className="font-script text-5xl text-primary mb-4">
-                  I Understand
-                </h3>
-                <p className="text-gray-600 mb-6">
-                  Thank you for your honesty. I'll always value our friendship.
-                </p>
-              </>
-            ) : (
-              <>
-                <h3 className="font-script text-5xl text-primary mb-4">
-                  It's a Date!
-                </h3>
-                <p className="text-gray-600 mb-6">
-                  I've received your choice. Can't wait to make this happen!
-                </p>
-              </>
-            )}
-            <Button onClick={() => setHasNotified(false)} variant="outline">
-              Close
-            </Button>
-          </motion.div>
-        </motion.div>
-      )}
     </div>
   );
 }
