@@ -22,6 +22,7 @@ import cafeImage from "@assets/generated_images/anime_characters_in_a_cozy_cafe.
 import picnicImage from "@assets/generated_images/anime_style_starry_sky_picnic.png";
 import gamingImage from "@assets/generated_images/anime_style_gaming_setup_characters.png";
 import movieImage from "@assets/generated_images/anime_movie_date.png";
+import mountainImage from "@assets/generated_images/anime_mountain_travel.png";
 import friendsImage from "@assets/generated_images/anime_friends_bench.png";
 
 export default function Home() {
@@ -152,6 +153,12 @@ export default function Home() {
       description:
         "Cuddled up on the couch watching our favorite films until we fall asleep.",
       image: movieImage,
+    },
+    {
+      title: "Mountain Adventure",
+      description:
+        "Breathing the crisp mountain air, hiking through beautiful trails, and enjoying nature together.",
+      image: mountainImage,
     },
   ];
 
