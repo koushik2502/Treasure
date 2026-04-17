@@ -21,6 +21,7 @@ import beachImage from "@assets/generated_images/anime_characters_at_a_beach_sun
 import cafeImage from "@assets/generated_images/anime_characters_in_a_cozy_cafe.png";
 import picnicImage from "@assets/generated_images/anime_style_starry_sky_picnic.png";
 import gamingImage from "@assets/generated_images/anime_style_gaming_setup_characters.png";
+import friendsImage from "@assets/generated_images/anime_friends_bench.png";
 
 export default function Home() {
   const [selectedOption, setSelectedOption] = useState<string | null>(null);
@@ -141,6 +142,12 @@ export default function Home() {
         "Conquering worlds and setting high scores together all night long.",
       image: gamingImage,
     },
+    {
+      title: "Just Friends",
+      description:
+        "No pressure, I won't force anything. It's okay to just be friends. I'll always be there for you, still hoping for that last moment.",
+      image: friendsImage,
+    },
   ];
 
   return (
@@ -207,8 +214,8 @@ export default function Home() {
           <p className="font-sans text-lg md:text-xl text-muted-foreground leading-relaxed">
             Another year has passed, but my charm for you only grows stronger. I
             wanted to start this new year by making a special memory with you.
-            Below are three wishes... three paths we can take to celebrate our
-            journey together.
+            Below are a few paths we can take to celebrate our journey
+            together.
             <br />
             <br />
             <span className="font-bold text-foreground">
