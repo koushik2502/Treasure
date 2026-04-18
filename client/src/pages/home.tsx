@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import confetti from "canvas-confetti";
 import { toast } from "@/hooks/use-toast";
@@ -11,6 +11,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
+import { Play, Pause } from "lucide-react";
 
 // Assets
 import heroImage from "@assets/generated_images/anime_couple_watching_fireworks.png";
@@ -24,12 +25,46 @@ import gamingImage from "@assets/generated_images/anime_style_gaming_setup_chara
 import movieImage from "@assets/generated_images/anime_movie_date.png";
 import mountainImage from "@assets/generated_images/anime_mountain_travel.png";
 import friendsImage from "@assets/generated_images/anime_friends_bench.png";
+import bgm from "@assets/Hello_Movie_Bgm_Ringtone_Download_-_MobCup.Com.Co_1776493774791.mp3";
 
 export default function Home() {
   const [selectedOption, setSelectedOption] = useState<string | null>(null);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [hasNotified, setHasNotified] = useState(false);
   const targetRef = useRef<HTMLDivElement>(null);
+
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const [isPlaying, setIsPlaying] = useState(false);
+
+  useEffect(() => {
+    if (audioRef.current) {
+      audioRef.current.volume = 0.5;
+      
+      // Try to autoplay the background music
+      const playPromise = audioRef.current.play();
+      if (playPromise !== undefined) {
+        playPromise
+          .then(() => {
+            setIsPlaying(true);
+          })
+          .catch((error) => {
+            console.log("Autoplay prevented by browser. User needs to interact first.", error);
+            setIsPlaying(false);
+          });
+      }
+    }
+  }, []);
+
+  const toggleMusic = () => {
+    if (audioRef.current) {
+      if (isPlaying) {
+        audioRef.current.pause();
+      } else {
+        audioRef.current.play();
+      }
+      setIsPlaying(!isPlaying);
+    }
+  };
 
   const { scrollYProgress } = useScroll({
     target: targetRef,
@@ -335,6 +370,29 @@ export default function Home() {
           </div>
         </DialogContent>
       </Dialog>
+
+      {/* Floating Music Player */}
+      <div className="fixed bottom-8 right-8 z-50 flex items-center gap-4 bg-white/80 backdrop-blur-md px-4 py-2 rounded-full shadow-lg border border-primary/10">
+        <audio ref={audioRef} src={bgm} loop />
+        <div className="flex items-center gap-1.5 h-4">
+          {[1, 2, 3, 4].map((i) => (
+            <motion.div
+              key={i}
+              animate={isPlaying ? { height: ["4px", "16px", "4px"] } : { height: "4px" }}
+              transition={{ repeat: Infinity, duration: 0.8, delay: i * 0.15 }}
+              className="w-1.5 bg-primary rounded-full"
+            />
+          ))}
+        </div>
+        <Button
+          variant="ghost"
+          size="icon"
+          className="rounded-full h-10 w-10 bg-primary/10 hover:bg-primary/20 text-primary"
+          onClick={toggleMusic}
+        >
+          {isPlaying ? <Pause className="h-5 w-5" /> : <Play className="h-5 w-5 ml-1" />}
+        </Button>
+      </div>
     </div>
   );
 }
