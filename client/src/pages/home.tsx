@@ -26,7 +26,7 @@ import movieImage from "@assets/generated_images/anime_movie_date.png";
 import mountainImage from "@assets/generated_images/anime_mountain_travel.png";
 import friendsImage from "@assets/generated_images/anime_friends_bench.png";
 import bgm from "@assets/Hello_Movie_Bgm_Ringtone_Download_-_MobCup.Com.Co_1776493774791.mp3";
-import recordImage from "@assets/antique-gramophone-vintage-music-player_191095-82902_1776493936523.avif";
+import recordImage from "@assets/vecteezy_top-view-of-vintage-record-player-illustration-animat_1776494065322.mp4";
 
 export default function Home() {
   const [selectedOption, setSelectedOption] = useState<string | null>(null);
@@ -379,21 +379,26 @@ export default function Home() {
       >
         <audio ref={audioRef} src={bgm} loop />
         
-        <motion.div 
-          animate={{ rotate: isPlaying ? 360 : 0 }}
-          transition={{ repeat: Infinity, duration: 4, ease: "linear" }}
-          className={`relative w-12 h-12 rounded-full overflow-hidden border-2 shadow-inner flex-shrink-0 transition-colors duration-500 ${isPlaying ? 'border-primary/50' : 'border-gray-200'}`}
-        >
-          <img 
-            src={recordImage} 
-            alt="Spinning Record" 
+        <div className={`relative w-12 h-12 rounded-full overflow-hidden border-2 shadow-inner flex-shrink-0 transition-colors duration-500 ${isPlaying ? 'border-primary/50' : 'border-gray-200'}`}>
+          <video 
+            src={recordImage}
+            autoPlay={isPlaying}
+            loop
+            muted
+            playsInline
             className="w-full h-full object-cover"
+            ref={(el) => {
+              if (el) {
+                if (isPlaying) {
+                  el.play().catch(e => console.log("Video autoplay prevented:", e));
+                } else {
+                  el.pause();
+                }
+              }
+            }}
           />
-          <div className="absolute inset-0 rounded-full border-[4px] border-black/10" />
-          <div className="absolute inset-1/2 -translate-x-1/2 -translate-y-1/2 w-4 h-4 bg-white rounded-full border border-gray-300 shadow-sm flex items-center justify-center">
-            <div className="w-1 h-1 bg-gray-400 rounded-full" />
-          </div>
-        </motion.div>
+          <div className="absolute inset-0 rounded-full border-[4px] border-black/10 pointer-events-none" />
+        </div>
 
         <div className="flex flex-col justify-center">
            <span className="text-sm font-bold text-foreground leading-none mb-1">Our Song</span>
