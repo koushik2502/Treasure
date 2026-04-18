@@ -26,7 +26,7 @@ import movieImage from "@assets/generated_images/anime_movie_date.png";
 import mountainImage from "@assets/generated_images/anime_mountain_travel.png";
 import friendsImage from "@assets/generated_images/anime_friends_bench.png";
 import bgm from "@assets/Hello_Movie_Bgm_Ringtone_Download_-_MobCup.Com.Co_1776493774791.mp3";
-import recordImage from "@assets/vecteezy_top-view-of-vintage-record-player-illustration-animat_1776494065322.mp4";
+import recordImage from "@assets/Video_Project_4_1776504102716.mp4";
 
 export default function Home() {
   const [selectedOption, setSelectedOption] = useState<string | null>(null);
@@ -224,7 +224,7 @@ export default function Home() {
             transition={{ duration: 1, delay: 1 }}
             className="font-sans text-2xl md:text-4xl text-white/90 font-light tracking-widest uppercase"
           >
-            going in instagram My Charm
+            My Charm
           </motion.h2>
 
           <motion.div
@@ -252,7 +252,7 @@ export default function Home() {
             A Special Wish
           </h2>
           <p className="font-sans text-lg md:text-xl text-muted-foreground leading-relaxed">
-            I know one day you will see this message. I don't expect anything from you. I thought my affection was the most special among all, which doesn't care about so-called show-off charm. I felt you already accepted me in my imaginary. I only want one thing: emotional support from you. I know this is not a series or a movie, but it is hard to say that I am there for you. Just say one thing to me:
+            I know one day you will see this message. I don't expect anything from you. I thought my affection was the most special among all, which doesn't care about so-called show-off going in instagram charm. I felt you already accepted me in my imaginary. I only want one thing: emotional support from you. I know this is not a series or a movie, but it is hard to say that I am there for you. Just say one thing to me:
             <br />
             <br />
             <span className="font-bold text-primary block text-2xl md:text-3xl my-6 px-4 py-6 bg-primary/10 rounded-2xl">
