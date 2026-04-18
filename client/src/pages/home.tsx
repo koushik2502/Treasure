@@ -192,16 +192,19 @@ export default function Home() {
 
   return (
     <div className="min-h-[200vh] bg-background overflow-x-hidden selection:bg-primary selection:text-white relative">
-      {/* Global Background Video */}
-      <div className="fixed inset-0 z-0 overflow-hidden pointer-events-none w-full h-screen bg-black">
-        <div className="absolute inset-0 bg-black/50 z-10" />
+      {/* Global Background Video with Parallax */}
+      <motion.div 
+        style={{ y: useTransform(scrollYProgress, [0, 1], ["0%", "50%"]) }}
+        className="fixed inset-0 z-0 overflow-hidden pointer-events-none w-full h-[150vh] -top-[25vh]"
+      >
+        <div className="absolute inset-0 bg-black/60 z-10" />
         <iframe
-          src="https://www.youtube.com/embed/LQOona1NXrE?autoplay=1&mute=1&loop=1&controls=0&showinfo=0&rel=0&playsinline=1&playlist=LQOona1NXrE"
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[100vw] h-[177.77vw] min-h-[100vh] min-w-[56.25vh] opacity-80"
+          src="https://www.youtube.com/embed/GpPUa7Red1M?autoplay=1&mute=1&loop=1&controls=0&showinfo=0&rel=0&playsinline=1&playlist=GpPUa7Red1M"
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[150vw] h-[84.375vw] min-h-[150vh] min-w-[266.66vh]"
           allow="autoplay; encrypted-media"
           frameBorder="0"
         />
-      </div>
+      </motion.div>
 
       {/* Main Content Wrapper - Adds relative positioning so content scrolls over the fixed background */}
       <div className="relative z-10 w-full">
