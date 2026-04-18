@@ -374,30 +374,27 @@ export default function Home() {
 
       {/* Floating Music Player */}
       <div 
-        className="fixed bottom-8 right-8 z-50 cursor-pointer hover:scale-105 transition-transform"
+        className="fixed bottom-8 right-8 z-50 cursor-pointer hover:scale-105 transition-transform w-40 aspect-video bg-white rounded-lg shadow-2xl border border-primary/20 overflow-hidden"
         onClick={toggleMusic}
       >
         <audio ref={audioRef} src={bgm} loop />
-        
-        <div className="relative w-16 h-16 flex-shrink-0 mix-blend-multiply">
-          <video 
-            src={recordImage}
-            autoPlay={isPlaying}
-            loop
-            muted
-            playsInline
-            className="w-full h-full object-contain"
-            ref={(el) => {
-              if (el) {
-                if (isPlaying) {
-                  el.play().catch(e => console.log("Video autoplay prevented:", e));
-                } else {
-                  el.pause();
-                }
+        <video 
+          src={recordImage}
+          autoPlay={isPlaying}
+          loop
+          muted
+          playsInline
+          className="w-full h-full object-cover"
+          ref={(el) => {
+            if (el) {
+              if (isPlaying) {
+                el.play().catch(e => console.log("Video autoplay prevented:", e));
+              } else {
+                el.pause();
               }
-            }}
-          />
-        </div>
+            }
+          }}
+        />
       </div>
     </div>
   );
