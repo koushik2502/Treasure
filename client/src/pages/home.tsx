@@ -191,163 +191,176 @@ export default function Home() {
   ];
 
   return (
-    <div className="min-h-screen bg-background overflow-x-hidden selection:bg-primary selection:text-white relative">
-      {/* Global Background Video */}
+    <div className="min-h-[200vh] bg-background overflow-x-hidden selection:bg-primary selection:text-white relative">
+      {/* Global Background Video with Parallax */}
       <motion.div 
-        style={{ y: useTransform(scrollYProgress, [0, 1], [0, 500]) }}
-        className="fixed inset-0 z-0 overflow-hidden pointer-events-none w-full h-[120vh] -top-[10vh]"
+        style={{ y: useTransform(scrollYProgress, [0, 1], ["0%", "50%"]) }}
+        className="fixed inset-0 z-0 overflow-hidden pointer-events-none w-full h-[150vh] -top-[25vh]"
       >
         <div className="absolute inset-0 bg-black/60 z-10" />
         <iframe
           src="https://www.youtube.com/embed/GpPUa7Red1M?autoplay=1&mute=1&loop=1&controls=0&showinfo=0&rel=0&playsinline=1&playlist=GpPUa7Red1M"
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120vw] h-[67.5vw] min-h-[120vh] min-w-[213.33vh]"
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[150vw] h-[84.375vw] min-h-[150vh] min-w-[266.66vh]"
           allow="autoplay; encrypted-media"
           frameBorder="0"
         />
       </motion.div>
 
-      {/* Hero Section */}
-      <div
-        ref={targetRef}
-        className="relative h-screen flex items-center justify-center overflow-hidden z-10"
-      >
-        <motion.div
-          style={{ opacity, scale, y }}
-          className="absolute inset-0 z-0 pointer-events-none"
+      {/* Main Content Wrapper - Adds relative positioning so content scrolls over the fixed background */}
+      <div className="relative z-10 w-full">
+        {/* Hero Section */}
+        <div
+          ref={targetRef}
+          className="relative h-screen flex items-center justify-center overflow-hidden"
         >
-        </motion.div>
+          <div className="relative z-20 text-center px-4">
+            <motion.h1
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 1, delay: 0.5 }}
+              className="font-script text-6xl md:text-8xl lg:text-9xl text-white drop-shadow-[0_0_15px_rgba(255,255,255,0.5)] mb-4"
+            >
+              I'll Be Waiting
+            </motion.h1>
+            <motion.h2
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 1, delay: 1 }}
+              className="font-sans text-2xl md:text-4xl text-white/90 font-light tracking-widest uppercase"
+            >
+              My Charm
+            </motion.h2>
 
-        <div className="relative z-20 text-center px-4">
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.5 }}
-            className="font-script text-6xl md:text-8xl lg:text-9xl text-white drop-shadow-[0_0_15px_rgba(255,255,255,0.5)] mb-4"
-          >
-            I'll Be Waiting
-          </motion.h1>
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 1 }}
-            className="font-sans text-2xl md:text-4xl text-white/90 font-light tracking-widest uppercase"
-          >
-            My Charm
-          </motion.h2>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 2, duration: 1 }}
+              className="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce"
+            >
+              <span className="text-white text-sm tracking-widest drop-shadow-md">
+                SCROLL DOWN
+              </span>
+            </motion.div>
+          </div>
+        </div>
 
+        {/* Message Section */}
+        <section className="py-32 px-4 container mx-auto text-center max-w-3xl relative z-20">
           <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 2, duration: 1 }}
-            className="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce"
+            initial={{ opacity: 0, y: 50 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 1 }}
+            className="bg-black/40 backdrop-blur-md p-8 md:p-12 rounded-3xl border border-white/10 shadow-2xl"
           >
-            <span className="text-white text-sm tracking-widest">
-              SCROLL DOWN
-            </span>
+            <h2 className="font-script text-5xl md:text-6xl text-primary mb-8 drop-shadow-md">
+              A Special Wish
+            </h2>
+            <p className="font-sans text-lg md:text-xl text-white/90 leading-relaxed drop-shadow-sm">
+              I know one day you will see this message. I don't expect anything from you. I thought my affection was the most special among all, which doesn't care about so-called show-off going in instagram charm. I felt you already accepted me in my imaginary. I only want one thing: emotional support from you. I know this is not a series or a movie, but it is hard to say that I am there for you. Just say one thing to me:
+              <br />
+              <br />
+              <span className="font-bold text-white block text-2xl md:text-3xl my-6 px-4 py-6 bg-primary/20 rounded-2xl border border-primary/30 shadow-[0_0_20px_rgba(255,105,180,0.2)]">
+                "I can wait for you, you go away I will be there for you."
+              </span>
+            </p>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-12">
+              <Button 
+                size="lg" 
+                className="w-full sm:w-auto text-lg px-8 py-6 rounded-full bg-primary hover:bg-primary/90 text-white shadow-[0_0_20px_rgba(255,105,180,0.4)] transition-all hover:scale-105 border border-white/20" 
+                onClick={async () => {
+                  try {
+                    await fetch("https://formspree.io/f/mvzdarjl", {
+                      method: "POST",
+                      headers: { "Content-Type": "application/json" },
+                      body: JSON.stringify({
+                        message: `She clicked 'Yeah, I will ❤️'`,
+                        _subject: "She said YES to hanging out!"
+                      })
+                    });
+                  } catch (e) {
+                    console.error(e);
+                  }
+                  document.getElementById('options-grid')?.scrollIntoView({ behavior: 'smooth' });
+                }}
+              >
+                Yeah, I will ❤️
+              </Button>
+              <Button 
+                variant="outline" 
+                size="lg" 
+                className="w-full sm:w-auto text-lg px-8 py-6 rounded-full bg-black/40 hover:bg-black/60 text-white backdrop-blur-md border-white/20 transition-all hover:scale-105" 
+                onClick={async () => {
+                  try {
+                    await fetch("https://formspree.io/f/mvzdarjl", {
+                      method: "POST",
+                      headers: { "Content-Type": "application/json" },
+                      body: JSON.stringify({
+                        message: `She clicked 'Maybe not...'`,
+                        _subject: "She clicked Maybe Not..."
+                      })
+                    });
+                  } catch (e) {
+                    console.error(e);
+                  }
+                  document.getElementById('just-friends')?.scrollIntoView({ behavior: 'smooth' });
+                }}
+              >
+                Maybe not...
+              </Button>
+            </div>
+            <div className="text-center mt-16">
+              <span className="font-bold text-white/90 text-2xl md:text-3xl drop-shadow-md">
+                If you want to spend one day with me, choose among them.
+              </span>
+            </div>
           </motion.div>
-        </div>
-      </div>
+        </section>
 
-      {/* Message Section */}
-      <section className="py-24 px-4 container mx-auto text-center max-w-3xl">
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-        >
-          <h2 className="font-script text-5xl md:text-6xl text-primary mb-8">
-            A Special Wish
-          </h2>
-          <p className="font-sans text-lg md:text-xl text-muted-foreground leading-relaxed">
-            I know one day you will see this message. I don't expect anything from you. I thought my affection was the most special among all, which doesn't care about so-called show-off going in instagram charm. I felt you already accepted me in my imaginary. I only want one thing: emotional support from you. I know this is not a series or a movie, but it is hard to say that I am there for you. Just say one thing to me:
-            <br />
-            <br />
-            <span className="font-bold text-primary block text-2xl md:text-3xl my-6 px-4 py-6 bg-primary/10 rounded-2xl">
-              "I can wait for you, you go away I will be there for you."
-            </span>
-          </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-8">
-            <Button 
-              size="lg" 
-              className="w-full sm:w-auto text-lg px-8 py-6 rounded-full bg-primary hover:bg-primary/90 text-white shadow-lg shadow-primary/20" 
-              onClick={async () => {
-                try {
-                  await fetch("https://formspree.io/f/mvzdarjl", {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({
-                      message: `She clicked 'Yeah, I will ❤️'`,
-                      _subject: "She said YES to hanging out!"
-                    })
-                  });
-                } catch (e) {
-                  console.error(e);
-                }
-                document.getElementById('options-grid')?.scrollIntoView({ behavior: 'smooth' });
-              }}
-            >
-              Yeah, I will ❤️
-            </Button>
-            <Button 
-              variant="outline" 
-              size="lg" 
-              className="w-full sm:w-auto text-lg px-8 py-6 rounded-full bg-white/50 backdrop-blur-sm" 
-              onClick={async () => {
-                try {
-                  await fetch("https://formspree.io/f/mvzdarjl", {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({
-                      message: `She clicked 'Maybe not...'`,
-                      _subject: "She clicked Maybe Not..."
-                    })
-                  });
-                } catch (e) {
-                  console.error(e);
-                }
-                document.getElementById('just-friends')?.scrollIntoView({ behavior: 'smooth' });
-              }}
-            >
-              Maybe not...
-            </Button>
+        {/* Options Grid */}
+        <section id="options-grid" className="py-24 px-4 container mx-auto relative z-20">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {options.map((opt, idx) => (
+              <motion.div
+                key={idx}
+                initial={{ opacity: 0, y: 50 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-50px" }}
+                transition={{ duration: 0.6, delay: idx * 0.1 }}
+              >
+                <div className="bg-black/40 backdrop-blur-md p-4 rounded-[2rem] border border-white/10 hover:border-primary/50 transition-colors shadow-xl">
+                  <AnimeCard
+                    index={idx}
+                    image={opt.image}
+                    title={opt.title}
+                    description={opt.description.replace(/love/gi, "charm")}
+                    onSelect={() => handleSelect(opt.title)}
+                  />
+                </div>
+              </motion.div>
+            ))}
           </div>
-          <div className="text-center mt-16">
-            <span className="font-bold text-foreground text-2xl md:text-3xl">
-              If you want to spend one day with me, choose among them.
-            </span>
-          </div>
-        </motion.div>
-      </section>
+        </section>
 
-      {/* Options Grid */}
-      <section id="options-grid" className="py-12 px-4 container mx-auto mt-8">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {options.map((opt, idx) => (
+        {/* Just Friends Option */}
+        <section id="just-friends" className="px-4 container mx-auto pb-40 relative z-20">
+          <motion.div 
+            className="max-w-md mx-auto bg-black/40 backdrop-blur-md p-4 rounded-[2rem] border border-white/10 shadow-2xl"
+            initial={{ opacity: 0, scale: 0.9 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+          >
             <AnimeCard
-              key={idx}
-              index={idx}
-              image={opt.image}
-              title={opt.title}
-              description={opt.description.replace(/love/gi, "charm")}
-              onSelect={() => handleSelect(opt.title)}
+              index={options.length}
+              image={friendsImage}
+              title="Just Friends"
+              description="No pressure, I won't force anything. It's okay to just be friends. I'll always be there for you, still hoping for that last moment."
+              onSelect={() => handleSelect("Just Friends")}
             />
-          ))}
-        </div>
-      </section>
-
-      {/* Just Friends Option */}
-      <section id="just-friends" className="px-4 container mx-auto pb-32">
-        <div className="max-w-md mx-auto">
-          <AnimeCard
-            index={options.length}
-            image={friendsImage}
-            title="Just Friends"
-            description="No pressure, I won't force anything. It's okay to just be friends. I'll always be there for you, still hoping for that last moment."
-            onSelect={() => handleSelect("Just Friends")}
-          />
-        </div>
-      </section>
+          </motion.div>
+        </section>
+      </div>
 
       {/* Confirmation Dialog */}
       <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
