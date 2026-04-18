@@ -374,12 +374,12 @@ export default function Home() {
 
       {/* Floating Music Player */}
       <div 
-        className="fixed bottom-8 right-8 z-50 flex items-center gap-3 bg-white/80 backdrop-blur-md p-2 pr-5 rounded-full shadow-lg border border-primary/10 cursor-pointer hover:bg-white/90 transition-all hover:scale-105"
+        className="fixed bottom-8 right-8 z-50 cursor-pointer hover:scale-105 transition-transform"
         onClick={toggleMusic}
       >
         <audio ref={audioRef} src={bgm} loop />
         
-        <div className={`relative w-12 h-12 rounded-full overflow-hidden border-2 shadow-inner flex-shrink-0 transition-colors duration-500 ${isPlaying ? 'border-primary/50' : 'border-gray-200'}`}>
+        <div className="relative w-16 h-16 rounded-full overflow-hidden shadow-2xl flex-shrink-0">
           <video 
             src={recordImage}
             autoPlay={isPlaying}
@@ -397,14 +397,6 @@ export default function Home() {
               }
             }}
           />
-          <div className="absolute inset-0 rounded-full border-[4px] border-black/10 pointer-events-none" />
-        </div>
-
-        <div className="flex flex-col justify-center">
-           <span className="text-sm font-bold text-foreground leading-none mb-1">Our Song</span>
-           <span className="text-[10px] text-primary uppercase tracking-wider font-bold">
-             {isPlaying ? 'Playing...' : 'Paused'}
-           </span>
         </div>
       </div>
     </div>
