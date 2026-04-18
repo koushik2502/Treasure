@@ -224,7 +224,7 @@ export default function Home() {
             transition={{ duration: 1, delay: 1 }}
             className="font-sans text-2xl md:text-4xl text-white/90 font-light tracking-widest uppercase"
           >
-            My Charm
+            going in instagram My Charm
           </motion.h2>
 
           <motion.div
