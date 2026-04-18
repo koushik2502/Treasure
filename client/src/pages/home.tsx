@@ -379,14 +379,14 @@ export default function Home() {
       >
         <audio ref={audioRef} src={bgm} loop />
         
-        <div className="relative w-16 h-16 rounded-full overflow-hidden shadow-2xl flex-shrink-0">
+        <div className="relative w-16 h-16 flex-shrink-0 mix-blend-multiply">
           <video 
             src={recordImage}
             autoPlay={isPlaying}
             loop
             muted
             playsInline
-            className="w-full h-full object-cover"
+            className="w-full h-full object-contain"
             ref={(el) => {
               if (el) {
                 if (isPlaying) {
