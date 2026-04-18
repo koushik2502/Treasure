@@ -64,7 +64,7 @@ export default function Login() {
                   <p className="text-white/80 mb-2 text-sm">Enter your Date of Birth (DD-MM-YYYY)</p>
                   <Input
                     type="text"
-                    placeholder="e.g. 26-06-2009"
+                    placeholder="26-06-2009"
                     value={date}
                     onChange={(e) => setDate(e.target.value)}
                     className="bg-white/20 border-white/30 text-white placeholder:text-white/50 text-center text-lg h-12"
