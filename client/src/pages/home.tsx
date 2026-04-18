@@ -374,7 +374,7 @@ export default function Home() {
 
       {/* Floating Music Player */}
       <div 
-        className="fixed bottom-8 right-8 z-50 cursor-pointer hover:scale-105 transition-transform w-40 aspect-video bg-white rounded-lg shadow-2xl border border-primary/20 overflow-hidden"
+        className="fixed bottom-8 right-8 z-50 cursor-pointer hover:scale-105 transition-transform"
         onClick={toggleMusic}
       >
         <audio ref={audioRef} src={bgm} loop />
@@ -384,7 +384,7 @@ export default function Home() {
           loop
           muted
           playsInline
-          className="w-full h-full object-cover"
+          className="w-32 h-auto rounded-lg border-2 border-primary/30 shadow-lg object-cover"
           ref={(el) => {
             if (el) {
               if (isPlaying) {
