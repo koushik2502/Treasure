@@ -191,23 +191,30 @@ export default function Home() {
   ];
 
   return (
-    <div className="min-h-screen bg-background overflow-x-hidden selection:bg-primary selection:text-white">
+    <div className="min-h-screen bg-background overflow-x-hidden selection:bg-primary selection:text-white relative">
+      {/* Global Background Video */}
+      <motion.div 
+        style={{ y: useTransform(scrollYProgress, [0, 1], [0, 500]) }}
+        className="fixed inset-0 z-0 overflow-hidden pointer-events-none w-full h-[120vh] -top-[10vh]"
+      >
+        <div className="absolute inset-0 bg-black/60 z-10" />
+        <iframe
+          src="https://www.youtube.com/embed/GpPUa7Red1M?autoplay=1&mute=1&loop=1&controls=0&showinfo=0&rel=0&playsinline=1&playlist=GpPUa7Red1M"
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120vw] h-[67.5vw] min-h-[120vh] min-w-[213.33vh]"
+          allow="autoplay; encrypted-media"
+          frameBorder="0"
+        />
+      </motion.div>
+
       {/* Hero Section */}
       <div
         ref={targetRef}
-        className="relative h-screen flex items-center justify-center overflow-hidden"
+        className="relative h-screen flex items-center justify-center overflow-hidden z-10"
       >
         <motion.div
           style={{ opacity, scale, y }}
-          className="absolute inset-0 z-0 overflow-hidden pointer-events-none"
+          className="absolute inset-0 z-0 pointer-events-none"
         >
-          <div className="absolute inset-0 bg-black/40 z-10" />
-          <iframe
-            src="https://www.youtube.com/embed/GpPUa7Red1M?autoplay=1&mute=1&loop=1&controls=0&showinfo=0&rel=0&playsinline=1&playlist=GpPUa7Red1M"
-            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[100vw] h-[56.25vw] min-h-[100vh] min-w-[177.77vh]"
-            allow="autoplay; encrypted-media"
-            frameBorder="0"
-          />
         </motion.div>
 
         <div className="relative z-20 text-center px-4">
