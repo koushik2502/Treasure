@@ -61,7 +61,6 @@ export default function Login() {
               
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div>
-                  <p className="text-white/80 mb-2 text-sm">Enter your Date of Birth (DD-MM-YYYY)</p>
                   <Input
                     type="text"
                     placeholder="26-06-2009"
