@@ -70,7 +70,7 @@ export default function Login() {
                   />
                   {error && (
                     <p className="text-red-400 text-sm mt-2 font-medium">
-                      Sorry, that's not correct.
+                      you're not that valid person
                     </p>
                   )}
                 </div>
