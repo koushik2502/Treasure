@@ -26,6 +26,7 @@ import movieImage from "@assets/generated_images/anime_movie_date.png";
 import mountainImage from "@assets/generated_images/anime_mountain_travel.png";
 import friendsImage from "@assets/generated_images/anime_friends_bench.png";
 import bgm from "@assets/Hello_Movie_Bgm_Ringtone_Download_-_MobCup.Com.Co_1776493774791.mp3";
+import recordImage from "@assets/antique-gramophone-vintage-music-player_191095-82902_1776493936523.avif";
 
 export default function Home() {
   const [selectedOption, setSelectedOption] = useState<string | null>(null);
@@ -372,26 +373,34 @@ export default function Home() {
       </Dialog>
 
       {/* Floating Music Player */}
-      <div className="fixed bottom-8 right-8 z-50 flex items-center gap-4 bg-white/80 backdrop-blur-md px-4 py-2 rounded-full shadow-lg border border-primary/10">
+      <div 
+        className="fixed bottom-8 right-8 z-50 flex items-center gap-3 bg-white/80 backdrop-blur-md p-2 pr-5 rounded-full shadow-lg border border-primary/10 cursor-pointer hover:bg-white/90 transition-all hover:scale-105"
+        onClick={toggleMusic}
+      >
         <audio ref={audioRef} src={bgm} loop />
-        <div className="flex items-center gap-1.5 h-4">
-          {[1, 2, 3, 4].map((i) => (
-            <motion.div
-              key={i}
-              animate={isPlaying ? { height: ["4px", "16px", "4px"] } : { height: "4px" }}
-              transition={{ repeat: Infinity, duration: 0.8, delay: i * 0.15 }}
-              className="w-1.5 bg-primary rounded-full"
-            />
-          ))}
-        </div>
-        <Button
-          variant="ghost"
-          size="icon"
-          className="rounded-full h-10 w-10 bg-primary/10 hover:bg-primary/20 text-primary"
-          onClick={toggleMusic}
+        
+        <motion.div 
+          animate={{ rotate: isPlaying ? 360 : 0 }}
+          transition={{ repeat: Infinity, duration: 4, ease: "linear" }}
+          className={`relative w-12 h-12 rounded-full overflow-hidden border-2 shadow-inner flex-shrink-0 transition-colors duration-500 ${isPlaying ? 'border-primary/50' : 'border-gray-200'}`}
         >
-          {isPlaying ? <Pause className="h-5 w-5" /> : <Play className="h-5 w-5 ml-1" />}
-        </Button>
+          <img 
+            src={recordImage} 
+            alt="Spinning Record" 
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 rounded-full border-[4px] border-black/10" />
+          <div className="absolute inset-1/2 -translate-x-1/2 -translate-y-1/2 w-4 h-4 bg-white rounded-full border border-gray-300 shadow-sm flex items-center justify-center">
+            <div className="w-1 h-1 bg-gray-400 rounded-full" />
+          </div>
+        </motion.div>
+
+        <div className="flex flex-col justify-center">
+           <span className="text-sm font-bold text-foreground leading-none mb-1">Our Song</span>
+           <span className="text-[10px] text-primary uppercase tracking-wider font-bold">
+             {isPlaying ? 'Playing...' : 'Paused'}
+           </span>
+        </div>
       </div>
     </div>
   );
