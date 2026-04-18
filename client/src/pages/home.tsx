@@ -222,9 +222,6 @@ export default function Home() {
             <span className="font-bold text-primary block text-2xl md:text-3xl my-6 px-4 py-6 bg-primary/10 rounded-2xl">
               "I can wait for you, you go away I will be there for you."
             </span>
-            <span className="font-bold text-foreground block mt-4 text-2xl mb-8">
-              Will you or won't you?
-            </span>
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-8">
             <Button 
