@@ -271,6 +271,11 @@ export default function Home() {
               Maybe not...
             </Button>
           </div>
+          <div className="text-center mt-16">
+            <span className="font-bold text-foreground text-2xl md:text-3xl">
+              If you want to spend one day with me, choose among them.
+            </span>
+          </div>
         </motion.div>
       </section>
 
@@ -300,11 +305,6 @@ export default function Home() {
             description="No pressure, I won't force anything. It's okay to just be friends. I'll always be there for you, still hoping for that last moment."
             onSelect={() => handleSelect("Just Friends")}
           />
-        </div>
-        <div className="text-center mt-16">
-          <span className="font-bold text-foreground text-2xl md:text-3xl">
-            If you want to spend one day with me, choose among them.
-          </span>
         </div>
       </section>
 
