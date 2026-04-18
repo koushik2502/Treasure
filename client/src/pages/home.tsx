@@ -384,8 +384,7 @@ export default function Home() {
           loop
           muted
           playsInline
-          className="w-32 h-32 rounded-full object-cover drop-shadow-[0_0_15px_rgba(255,105,180,0.5)] animate-[spin_10s_linear_infinite]"
-          style={{ animationPlayState: isPlaying ? 'running' : 'paused' }}
+          className="w-32 h-auto"
           ref={(el) => {
             if (el) {
               if (isPlaying) {
